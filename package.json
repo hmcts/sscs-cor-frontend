@@ -176,7 +176,7 @@
     "braces": "^3.0.3",
     "cookie": "^1.0.2",
     "cookiejar": "^2.1.4",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.0",
     "es5-ext": "^0.10.64",
     "express": "^4.21.0",
     "express-fileupload": "^1.5.1",
