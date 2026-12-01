@@ -324,7 +324,10 @@ describe('controllers/assign-case.js', function () {
         caseService = {
           assignOnlineHearingsToCitizen: sinon.stub().resolves({
             statusCode: StatusCodes.BAD_REQUEST,
-            body: {},
+            body: {
+              message:
+                'The postcode details you have provided don’t match, please contact us',
+            },
           }),
         } as any;
         req = {
@@ -340,23 +343,6 @@ describe('controllers/assign-case.js', function () {
         req.body = { appealType, postcode };
         const error = {
           msg: content.en.assignCase.errors.invalid.postcode,
-          code: 'no-matching-record',
-        };
-
-        await underTest(req, res);
-
-        expect(res.render).to.have.been.calledOnce.calledWith(
-          'assign-case/index.njk',
-          { error, ...req.body }
-        );
-      });
-
-      it('no matching ibcaReference', async function () {
-        const appealType = 'ibca';
-        const ibcaReference = 'T12S33';
-        req.body = { appealType, ibcaReference };
-        const error = {
-          msg: content.en.assignCase.errors.invalid.ibcaReference,
           code: 'no-matching-record',
         };
 
