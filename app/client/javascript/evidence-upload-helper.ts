@@ -40,6 +40,27 @@ export class EvidenceUploadHelper {
     }
   }
 
+  makeFileUploadKeyboardAccessible(fileInputId: string): void {
+    const fileInput: HTMLInputElement = document.getElementById(
+      fileInputId
+    ) as HTMLInputElement;
+    const fileUploadLabel: HTMLElement = document.querySelector(
+      `label[for="${fileInputId}"]`
+    );
+    if (!fileInput || !fileUploadLabel) {
+      return;
+    }
+    fileInput.setAttribute('tabindex', '-1');
+    fileUploadLabel.setAttribute('role', 'button');
+    fileUploadLabel.setAttribute('tabindex', '0');
+    fileUploadLabel.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fileInput.click();
+      }
+    });
+  }
+
   showHideElements(
     noJsElementSelector: string,
     jsElementSelector: string

@@ -162,4 +162,65 @@ describe('evidence-upload-helper', function () {
       expect(checkbox.checked).to.equal(true);
     });
   });
+
+  describe('#makeFileUploadKeyboardAccessible', function () {
+    let fileInput: HTMLInputElement;
+    let fileUploadLabel: HTMLElement;
+    let clickStub: sinon.SinonStub;
+
+    beforeEach(function () {
+      document.querySelector('#files-uploaded tbody').innerHTML = `
+        <tr><td>
+          <label class="govuk-button secondary-button" for="keyboard-file">Choose file</label>
+          <input class="file-display-none" id="keyboard-file" name="keyboard-file" type="file">
+        </td></tr>`;
+      fileInput = document.getElementById('keyboard-file') as HTMLInputElement;
+      fileUploadLabel = document.querySelector('label[for="keyboard-file"]');
+      clickStub = sinon.stub(fileInput, 'click');
+      evidenceUploadHelper.makeFileUploadKeyboardAccessible('keyboard-file');
+    });
+
+    afterEach(function () {
+      clickStub.restore();
+    });
+
+    it('makes the label a focusable button', function () {
+      expect(fileUploadLabel.getAttribute('role')).to.equal('button');
+      expect(fileUploadLabel.getAttribute('tabindex')).to.equal('0');
+    });
+
+    it('removes the hidden file input from the tab order', function () {
+      expect(fileInput.getAttribute('tabindex')).to.equal('-1');
+    });
+
+    it('opens the file picker when Enter is pressed on the label', function () {
+      fileUploadLabel.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', cancelable: true })
+      );
+      expect(clickStub).to.have.been.calledOnce;
+    });
+
+    it('opens the file picker when Space is pressed on the label', function () {
+      const event = new KeyboardEvent('keydown', {
+        key: ' ',
+        cancelable: true,
+      });
+      fileUploadLabel.dispatchEvent(event);
+      expect(clickStub).to.have.been.calledOnce;
+      expect(event.defaultPrevented).to.equal(true);
+    });
+
+    it('does not open the file picker for other keys', function () {
+      fileUploadLabel.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Tab', cancelable: true })
+      );
+      expect(clickStub).not.to.have.been.called;
+    });
+
+    it('does nothing when the file input does not exist', function () {
+      expect(() =>
+        evidenceUploadHelper.makeFileUploadKeyboardAccessible('missing-file')
+      ).not.to.throw();
+    });
+  });
 });
