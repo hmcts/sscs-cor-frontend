@@ -205,10 +205,10 @@ function getMaskedEmail(email: string): string {
 
   return `${email.substring(
     0,
-    visibleLocalChars,
+    visibleLocalChars
   )}${MASKED_STRING_VALUE}${email.substring(
     atIndex,
-    domainEnd,
+    domainEnd
   )}${MASKED_STRING_VALUE}`;
 }
 
