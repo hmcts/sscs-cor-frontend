@@ -204,7 +204,9 @@
     "proxy-addr": "^2.0.8",
     "undici@npm:^7.19.0": "7.30.1",
     "undici@npm:^8.4.1": "8.12.2",
-    "qs": "^6.16.0"
+    "qs": "^6.16.0",
+    "terser": "^5.51.3",
+    "tar": "^8.0.2"
   },
   "typeScriptVersion": "4.8",
   "packageManager": "yarn@4.18.0"
