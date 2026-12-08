@@ -70,6 +70,9 @@ export class EvidenceUpload {
       '#additional-evidence-file'
     );
     if (additionalEvidence) {
+      this.evidenceUploadHelper.makeFileUploadKeyboardAccessible(
+        'additional-evidence-file'
+      );
       additionalEvidence.addEventListener('change', (input: any) => {
         const spinner = document.getElementById('upload-spinner');
         spinner.style.display = 'block';

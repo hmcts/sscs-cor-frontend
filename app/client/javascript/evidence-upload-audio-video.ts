@@ -140,6 +140,9 @@ export class EvidenceUploadAudioVideo {
       '#additional-evidence-audio-video-file'
     );
     if (additionalEvidence) {
+      this.evidenceUploadHelper.makeFileUploadKeyboardAccessible(
+        'additional-evidence-audio-video-file'
+      );
       additionalEvidence.addEventListener('change', (input: any) => {
         const selectedFile: HTMLElement = document.getElementById(
           'selected-evidence-file'
