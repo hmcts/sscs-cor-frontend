@@ -4,10 +4,12 @@ import {
   newHearingAcceptedValidation,
   hearingWhyValidation,
   uploadDescriptionValidation,
+  getCasesByNameAndRow,
   getMaskedEmail,
   getMaskedPostcode,
 } from 'app/server/utils/fieldValidation';
 
+import i18next from 'i18next';
 import { expect } from 'test/chai-sinon';
 import content from 'app/common/locale/content.json';
 
@@ -223,6 +225,63 @@ describe('utils/fieldValidation.js', function () {
 
     it('should handle postcodes with lowercase letters consistently', function () {
       expect(getMaskedPostcode('sw1a1aa')).to.equal('sw1***');
+    });
+  });
+
+  describe('getCasesByNameAndRow', function () {
+    const cases: any = [
+      {
+        case_id: 1234567890123456,
+        appellant_name: 'Jane Smith',
+        appeal_details: {
+          benefit_type: 'UC',
+          submitted_date: '2024-12-12',
+          mrn_date: '2024-11-28',
+        },
+      },
+      {
+        case_id: 6543210987654321,
+        appellant_name: 'Jane Smith',
+        appeal_details: {
+          benefit_type: 'PIP',
+          submitted_date: '2025-01-05',
+          mrn_date: '2024-12-20',
+        },
+      },
+    ];
+
+    beforeEach(function () {
+      i18next.language = 'en';
+    });
+
+    it('groups rows by appellant name', function () {
+      const result = getCasesByNameAndRow(cases);
+      expect(Object.keys(result)).to.deep.equal(['Jane Smith']);
+      expect(result['Jane Smith']).to.have.length(2);
+    });
+
+    it('returns an empty object when there are no cases', function () {
+      expect(getCasesByNameAndRow(undefined as any)).to.deep.equal({});
+    });
+
+    it('labels every cell with its column header for the stacked layout', function () {
+      const [row] = getCasesByNameAndRow(cases)['Jane Smith'];
+      const { selectCase } = content.en;
+
+      expect(row.map((cell) => cell.attributes?.['data-label'])).to.deep.equal([
+        selectCase.appealReference,
+        selectCase.benefit,
+        selectCase.dateSubmitted,
+        selectCase.mrnDate,
+        selectCase.action,
+      ]);
+    });
+
+    it('keeps the cell values alongside the labels', function () {
+      const [row] = getCasesByNameAndRow(cases)['Jane Smith'];
+
+      expect(row[0].text).to.equal('1234567890123456');
+      expect(row[4].html).to.contain('caseId=1234567890123456');
     });
   });
 });
