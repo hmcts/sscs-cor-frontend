@@ -75,6 +75,7 @@ function postIndex(
       );
 
     if (statusCode !== StatusCodes.OK) {
+      const errorType = body?.message;
       AppInsights.trackTrace(
         `assign-case: Failed finding case to assign for tya [${tya}] email [${getMaskedEmail(
           idamEmail
@@ -85,7 +86,7 @@ function postIndex(
         req.body.appealType === 'ibca' ? 'ibcaReference' : 'postcode';
       return renderError(
         {
-          msg: errorContent('invalid', errorField),
+          msg: errorType,
           code: 'no-matching-record',
         },
         req,
