@@ -1,0 +1,36 @@
+// Stack table rows below the tablet breakpoint so no horizontal scrolling is
+// needed at high zoom (WCAG 1.4.10 Reflow). Each cell takes its label from
+// its data-label attribute.
+@include govuk-media-query($until: tablet) {
+  .responsive-table {
+    &,
+    tbody,
+    tr,
+    td {
+      display: block;
+      // govuk-!-width-* utilities use !important, so this must too
+      width: 100% !important;
+    }
+
+    thead {
+      @include govuk-visually-hidden;
+    }
+
+    .govuk-table__row {
+      border-bottom: 2px solid $govuk-border-colour;
+      padding-bottom: govuk-spacing(2);
+      margin-bottom: govuk-spacing(2);
+    }
+
+    .govuk-table__cell {
+      border-bottom: 0;
+      padding-right: 0;
+      overflow-wrap: anywhere;
+
+      &::before {
+        content: attr(data-label) ': ';
+        font-weight: $govuk-font-weight-bold;
+      }
+    }
+  }
+}

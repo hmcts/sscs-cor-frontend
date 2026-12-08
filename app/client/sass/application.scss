@@ -19,6 +19,7 @@ $govuk-assets-path: '/public/govuk-frontend/';
 @import '_web-chat';
 @import '_email-notifications';
 @import '_phase-banner';
+@import '_responsive-table';
 
 body {
   font-size: 1rem;

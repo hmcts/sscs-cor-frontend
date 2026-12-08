@@ -13,7 +13,7 @@
         <span id="appellant-name">{{ name | safe }}</span>
       </h2>
       <div class="divider"></div>
-      <table class="govuk-table govuk-!-margin-bottom-9">
+      <table class="govuk-table responsive-table govuk-!-margin-bottom-9">
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             <th scope="col" class="govuk-table__header">{{ content[i18n.language].selectCase.appealReference | safe }}</th>
@@ -26,13 +26,13 @@
         <tbody class="govuk-table__body">
           {% for case in cases %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell govuk-!-width-one-quarter">{{ case.case_reference | safe }}</td>
-              <td class="govuk-table__cell govuk-!-width-one-quarter">
+              <td class="govuk-table__cell govuk-!-width-one-quarter" data-label="{{ content[i18n.language].selectCase.appealReference | safe }}">{{ case.case_reference | safe }}</td>
+              <td class="govuk-table__cell govuk-!-width-one-quarter" data-label="{{ content[i18n.language].selectCase.benefit | safe }}">
                 {{ content[i18n.language].benefitTypes[case.appeal_details.benefit_type.toLowerCase()].acronym | safe }}
               </td>
-              <td class="govuk-table__cell govuk-!-width-one-quarter">{{ case.appeal_details.submitted_date | dateFormat('DD MMMM YYYY', i18n.language) }}</td>
-              <td class="govuk-table__cell govuk-!-width-one-quarter">{{ case.appeal_details.mrn_date | dateFormat('DD MMMM YYYY', i18n.language) }}</td>
-              <td class="govuk-table__cell govuk-!-width-one-quarter">
+              <td class="govuk-table__cell govuk-!-width-one-quarter" data-label="{{ content[i18n.language].selectCase.dateSubmitted | safe }}">{{ case.appeal_details.submitted_date | dateFormat('DD MMMM YYYY', i18n.language) }}</td>
+              <td class="govuk-table__cell govuk-!-width-one-quarter" data-label="{{ content[i18n.language].selectCase.mrnDate | safe }}">{{ case.appeal_details.mrn_date | dateFormat('DD MMMM YYYY', i18n.language) }}</td>
+              <td class="govuk-table__cell govuk-!-width-one-quarter" data-label="{{ content[i18n.language].selectCase.action | safe }}">
                 <a href="/sign-in?code=dummy&caseId={{ case.case_id }}">{{ content[i18n.language].selectCase.view | safe }}</a>
               </td>
             </tr>
