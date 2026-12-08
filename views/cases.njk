@@ -5,6 +5,7 @@
   <h1 class="govuk-heading-xl">{{ content[i18n.language].selectCase.heading }}</h1>
   {% for name, row in casesByNameAndRow %}
     {{ govukTable({
+      classes: "responsive-table",
       caption: name,
       captionClasses: "govuk-heading-m",
       firstCellIsHeader: false,

@@ -28,7 +28,8 @@ export interface GovTableRow {
   classes?: string;
   colspan?: number;
   rowspan?: number;
-  attributes?: Array<Attribute>;
+  // Rendered by govukTable as name="value" pairs, e.g. { 'data-label': 'Appeal' }
+  attributes?: { [name: string]: string };
 }
 
 function uploadDescriptionValidation(description) {
@@ -151,13 +152,25 @@ function getCasesRow(casedetails: CaseDetails): Array<GovTableRow> {
   const mrnDate: string = casedetails?.appeal_details?.mrn_date;
   const viewLabel: string = content[language]?.selectCase?.view;
 
+  const labels = content[language]?.selectCase;
+
   return [
-    { text: caseReference },
-    { text: benefitAcronym },
-    { text: dateFormat(submittedDate, 'DD MMMM YYYY', language) },
-    { text: dateFormat(mrnDate, 'DD MMMM YYYY', language) },
+    {
+      text: caseReference,
+      attributes: { 'data-label': labels?.appealReference },
+    },
+    { text: benefitAcronym, attributes: { 'data-label': labels?.benefit } },
+    {
+      text: dateFormat(submittedDate, 'DD MMMM YYYY', language),
+      attributes: { 'data-label': labels?.dateSubmitted },
+    },
+    {
+      text: dateFormat(mrnDate, 'DD MMMM YYYY', language),
+      attributes: { 'data-label': labels?.mrnDate },
+    },
     {
       html: `<a href="/sign-in?code=dummy&caseId=${casedetails.case_id}">${viewLabel}</a>`,
+      attributes: { 'data-label': labels?.action },
     },
   ];
 }
@@ -192,10 +205,10 @@ function getMaskedEmail(email: string): string {
 
   return `${email.substring(
     0,
-    visibleLocalChars
+    visibleLocalChars,
   )}${MASKED_STRING_VALUE}${email.substring(
     atIndex,
-    domainEnd
+    domainEnd,
   )}${MASKED_STRING_VALUE}`;
 }
 
