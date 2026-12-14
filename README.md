@@ -1,4 +1,4 @@
-# SSCS - Manage Your Appeal
+# SSCS - Manage Your Appeal (MYA/TYA)
 
 This application is the public facing service for Manage Your Appeal (MYA).
 
