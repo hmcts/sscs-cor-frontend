@@ -324,7 +324,7 @@ describe('controllers/login', function () {
           getUserDetails: sinon
             .stub()
             .withArgs(accessToken)
-            .resolves({ email: 'someEmail@example.com' }),
+            .resolves({ email: 'someEmail@example.com', uid: 'idam-user-id' }),
         } as Partial<IdamService> as IdamService;
         caseServiceStub = {
           getCasesForCitizen: sinon
@@ -355,7 +355,7 @@ describe('controllers/login', function () {
 
       it('logs AppInsights trace log', function () {
         expect(AppInsights.trackTrace).to.have.been.calledOnce.calledWith(
-          `[12345] - User logged in successfully`
+          `[12345] - User logged in successfully, idam user id [idam-user-id]`
         );
       });
 

@@ -241,10 +241,10 @@ export function getIdamCallback(
         req.session.subscriptions = subscriptions;
 
         logger.info(
-          `Logging in for benefit type ${appeal.benefitType}, Case Id: ${caseId}`
+          `Logging in for benefit type ${appeal.benefitType}, Case Id: ${caseId}, idam user id [${uid}]`
         );
         AppInsights.trackTrace(
-          `[${req.session.case?.case_id}] - User logged in successfully`
+          `[${req.session.case?.case_id}] - User logged in successfully, idam user id [${uid}]`
         );
 
         if (req.session.appeal.hearingType === 'cor') {
@@ -253,10 +253,10 @@ export function getIdamCallback(
         return res.redirect(Paths.status);
       }
       logger.info(
-        `Logging in for Cases count ${cases.length}, Case Id: ${caseId}`
+        `Logging in for Cases count ${cases.length}, Case Id: ${caseId}, idam user id [${uid}]`
       );
       AppInsights.trackTrace(
-        `[Cases count ${cases.length}] - User logged in successfully`
+        `[Cases count ${cases.length}] - User logged in successfully, idam user id [${uid}]`
       );
 
       req.session.cases = cases;

@@ -28,7 +28,7 @@ function postIndex(
 ) {
   return async (req: Request, res: Response) => {
     const { postcode, ibcaReference } = req.body;
-    const { tya, idamEmail } = req.session;
+    const { tya, idamEmail, idamUserId } = req.session;
 
     if (!req.body.appealType) {
       return renderError(
@@ -60,7 +60,7 @@ function postIndex(
     }
 
     AppInsights.trackTrace(
-      `assign-case: Finding case to assign for tya [${tya}]`
+      `assign-case: Finding case to assign for tya [${tya}], idam user id [${idamUserId}]`
     );
     const { statusCode, body }: ApiResponse =
       await caseService.assignOnlineHearingsToCitizen(
@@ -73,7 +73,7 @@ function postIndex(
 
     if (statusCode !== StatusCodes.OK) {
       AppInsights.trackTrace(
-        `assign-case: Failed finding case to assign for tya [${tya}]`
+        `assign-case: Failed finding case to assign for tya [${tya}], idam user id [${idamUserId}]`
       );
       logger.error(`StatusCode ${statusCode}, error:`, body);
       const errorField =
@@ -89,7 +89,7 @@ function postIndex(
     }
 
     req.session.case = body;
-    logger.info(`Assigned ${tya}`);
+    logger.info(`Assigned ${tya}, idam user id [${idamUserId}]`);
 
     const { appeal } = await trackYourAppealService.getAppeal(
       req.session.case.case_id,
@@ -120,7 +120,9 @@ const errorContent = (errType, field) =>
   content[i18next.language].assignCase.errors[errType][field];
 
 function renderError(error: any, req: any, res: any) {
-  logger.error(`${error.code} | TYA: ${req.session?.tya}`);
+  logger.error(
+    `${error.code} | TYA: ${req.session?.tya}, idam user id [${req.session?.idamUserId}]`
+  );
   return res.render('assign-case/index.njk', { error, ...req.body });
 }
 

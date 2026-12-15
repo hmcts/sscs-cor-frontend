@@ -49,6 +49,7 @@ describe('controllers/assign-case.js', function () {
   describe('postIndex', function () {
     const idamEmail = 'someEmail@example.com';
     const tya = 'some-tya-number';
+    const idamUserId = 'idam-user-id';
     const caseId = 'caseId';
     let onlineHearing;
     let appeal;
@@ -87,7 +88,7 @@ describe('controllers/assign-case.js', function () {
 
         beforeEach(function () {
           req = {
-            session: { idamEmail, tya },
+            session: { idamEmail, idamUserId, tya },
             body: { appealType, postcode },
           } as any;
 
@@ -138,7 +139,7 @@ describe('controllers/assign-case.js', function () {
           await underTest(req, res);
 
           expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
-            'Assigned some-tya-number'
+            'Assigned some-tya-number, idam user id [idam-user-id]'
           );
         });
 
@@ -146,7 +147,7 @@ describe('controllers/assign-case.js', function () {
           await underTest(req, res);
 
           expect(trackTraceStub).to.have.been.calledOnceWithExactly(
-            'assign-case: Finding case to assign for tya [some-tya-number]'
+            'assign-case: Finding case to assign for tya [some-tya-number], idam user id [idam-user-id]'
           );
         });
       });
@@ -160,7 +161,7 @@ describe('controllers/assign-case.js', function () {
 
             beforeEach(function () {
               req = {
-                session: { idamEmail, tya },
+                session: { idamEmail, idamUserId, tya },
                 body: { appealType, ibcaReference },
               } as any;
 
@@ -216,7 +217,7 @@ describe('controllers/assign-case.js', function () {
     describe('post with missing data', function () {
       beforeEach(function () {
         req = {
-          session: { idamEmail, tya },
+          session: { idamEmail, idamUserId, tya },
         } as any;
 
         underTest = postIndex(caseService, trackYourAppealService);
@@ -274,7 +275,7 @@ describe('controllers/assign-case.js', function () {
     describe('post with invalid data', function () {
       beforeEach(function () {
         req = {
-          session: { idamEmail, tya },
+          session: { idamEmail, idamUserId, tya },
         } as any;
 
         underTest = postIndex(caseService, trackYourAppealService);
@@ -296,7 +297,7 @@ describe('controllers/assign-case.js', function () {
           { error, ...req.body }
         );
         expect(loggerErrorStub).to.have.been.calledOnceWithExactly(
-          'invalid-postcode | TYA: some-tya-number'
+          'invalid-postcode | TYA: some-tya-number, idam user id [idam-user-id]'
         );
       });
 
@@ -330,7 +331,7 @@ describe('controllers/assign-case.js', function () {
     describe('post with missing tya', function () {
       beforeEach(function () {
         req = {
-          session: { idamEmail },
+          session: { idamEmail, idamUserId },
         } as any;
 
         underTest = postIndex(caseService, trackYourAppealService);
@@ -363,7 +364,7 @@ describe('controllers/assign-case.js', function () {
           }),
         } as any;
         req = {
-          session: { idamEmail, tya },
+          session: { idamEmail, idamUserId, tya },
         } as any;
 
         underTest = postIndex(caseService, trackYourAppealService);
@@ -387,7 +388,7 @@ describe('controllers/assign-case.js', function () {
 
         expect(trackTraceStub).to.have.been.calledTwice;
         expect(trackTraceStub.secondCall).to.have.been.calledWithExactly(
-          'assign-case: Failed finding case to assign for tya [some-tya-number]'
+          'assign-case: Failed finding case to assign for tya [some-tya-number], idam user id [idam-user-id]'
         );
       });
 
