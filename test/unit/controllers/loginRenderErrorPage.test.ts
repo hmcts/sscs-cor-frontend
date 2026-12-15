@@ -12,14 +12,17 @@ import { Session, SessionData } from 'express-session';
 import { expect, sinon } from 'test/chai-sinon';
 
 import i18next from 'i18next';
+import { Logger } from '@hmcts/nodejs-logging';
 
 describe('controllers/login renderErrorPage', function () {
   let req: Request = null;
   const res: Response = {} as Response;
   let next: NextFunction = null;
+  let loggerInfoStub: sinon.SinonStub = null;
   const session: Session = {
     cookie: undefined,
     language: 'en',
+    tya: 'tya-number',
   } as SessionData as Session;
 
   const appPort = 123;
@@ -41,11 +44,16 @@ describe('controllers/login renderErrorPage', function () {
     } as Partial<Request> as Request;
     res.render = sinon.stub();
     next = sinon.stub().resolves();
+    loggerInfoStub = sinon.stub(Logger.getLogger('login.js'), 'info');
+  });
+
+  afterEach(function () {
+    loggerInfoStub.restore();
   });
 
   it('NOT_FOUND', function () {
     i18next.language = 'en';
-    renderErrorPage('email@email.com', NOT_FOUND, body, idamService, req, res);
+    renderErrorPage(NOT_FOUND, body, idamService, req, res);
     expect(res.render).to.have.been.calledOnce.calledWith('errors/error.njk', {
       header: 'There is no benefit appeal associated with this email address',
       messages: [
@@ -54,18 +62,14 @@ describe('controllers/login renderErrorPage', function () {
         "<a class='govuk-link' href='http://localhost:123/register'>http://localhost:123/register</a>'",
       ],
     });
+    expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+      'Cannot find any case for tya [tya-number]'
+    );
   });
 
   it('UNPROCESSABLE_ENTITY', function () {
     i18next.language = 'en';
-    renderErrorPage(
-      'email@email.com',
-      UNPROCESSABLE_ENTITY,
-      body,
-      idamService,
-      req,
-      res
-    );
+    renderErrorPage(UNPROCESSABLE_ENTITY, body, idamService, req, res);
     expect(res.render).to.have.been.calledOnce.calledWith('errors/error.njk', {
       header: 'There is a technical problem with your account',
       messages: [
@@ -74,31 +78,30 @@ describe('controllers/login renderErrorPage', function () {
         'We apologise for any inconvenience.',
       ],
     });
+    expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+      'Found multiple appeals for tya [tya-number]'
+    );
   });
 
   it('CONFLICT', function () {
     i18next.language = 'en';
-    renderErrorPage('email@email.com', CONFLICT, body, idamService, req, res);
+    renderErrorPage(CONFLICT, body, idamService, req, res);
     expect(res.render).to.have.been.calledOnce.calledWith('errors/error.njk', {
       header: 'You cannot access this service',
       messages: [
         'Please check any emails or letters you have received about your benefit appeal if you would like an update.',
       ],
     });
+    expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+      'Found a non cor appeal for tya [tya-number]'
+    );
   });
 
   it('other error', function () {
     i18next.language = 'en';
 
     expect(function () {
-      renderErrorPage(
-        'email@email.com',
-        INTERNAL_SERVER_ERROR,
-        body,
-        idamService,
-        req,
-        res
-      );
+      renderErrorPage(INTERNAL_SERVER_ERROR, body, idamService, req, res);
     }).to.throw(body);
   });
 
@@ -109,7 +112,6 @@ describe('controllers/login renderErrorPage', function () {
     let thrown: Error = null;
     try {
       renderErrorPage(
-        'email@email.com',
         INTERNAL_SERVER_ERROR,
         objectBody as unknown as string,
         idamService,

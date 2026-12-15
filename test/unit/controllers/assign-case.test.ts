@@ -4,16 +4,32 @@ import { StatusCodes } from 'http-status-codes';
 import { CaseService } from 'app/server/services/cases';
 import { TrackYourApealService } from 'app/server/services/tyaService';
 import content from 'app/common/locale/content.json';
+import i18next from 'i18next';
+import { Logger } from '@hmcts/nodejs-logging';
+import { SinonStub } from 'sinon';
+import * as AppInsights from 'app/server/app-insights';
 
 describe('controllers/assign-case.js', function () {
   let req;
   let res;
+  let loggerInfoStub: SinonStub;
+  let loggerErrorStub: SinonStub;
+  let trackTraceStub: SinonStub;
 
   beforeEach(function () {
+    i18next.language = 'en';
     res = {
       render: sinon.spy(),
       redirect: sinon.spy(),
     } as any;
+    const logger = Logger.getLogger('login.js');
+    loggerInfoStub = sinon.stub(logger, 'info');
+    loggerErrorStub = sinon.stub(logger, 'error');
+    trackTraceStub = sinon.stub(AppInsights, 'trackTrace');
+  });
+
+  afterEach(function () {
+    sinon.restore();
   });
 
   describe('getIndex', function () {
@@ -116,6 +132,22 @@ describe('controllers/assign-case.js', function () {
           await underTest(req, res);
 
           expect(req.session.appeal).to.be.eql(appeal);
+        });
+
+        it('logs the assignment', async function () {
+          await underTest(req, res);
+
+          expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+            'Assigned some-tya-number'
+          );
+        });
+
+        it('traces the case search with the tya', async function () {
+          await underTest(req, res);
+
+          expect(trackTraceStub).to.have.been.calledOnceWithExactly(
+            'assign-case: Finding case to assign for tya [some-tya-number]'
+          );
         });
       });
 
@@ -263,6 +295,9 @@ describe('controllers/assign-case.js', function () {
           'assign-case/index.njk',
           { error, ...req.body }
         );
+        expect(loggerErrorStub).to.have.been.calledOnceWithExactly(
+          'invalid-postcode | TYA: some-tya-number'
+        );
       });
 
       it('invalid ibcaReference', async function () {
@@ -348,6 +383,11 @@ describe('controllers/assign-case.js', function () {
         expect(res.render).to.have.been.calledOnce.calledWith(
           'assign-case/index.njk',
           { error, ...req.body }
+        );
+
+        expect(trackTraceStub).to.have.been.calledTwice;
+        expect(trackTraceStub.secondCall).to.have.been.calledWithExactly(
+          'assign-case: Failed finding case to assign for tya [some-tya-number]'
         );
       });
 
