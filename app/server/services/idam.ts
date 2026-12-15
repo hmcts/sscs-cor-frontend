@@ -13,6 +13,7 @@ export interface TokenResponse {
 
 export interface UserDetails {
   email: string;
+  uid?: string;
 }
 
 export class IdamService {

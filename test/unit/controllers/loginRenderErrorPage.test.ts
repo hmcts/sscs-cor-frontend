@@ -23,6 +23,7 @@ describe('controllers/login renderErrorPage', function () {
     cookie: undefined,
     language: 'en',
     tya: 'tya-number',
+    idamUserId: 'idam-user-id',
   } as SessionData as Session;
 
   const appPort = 123;
@@ -63,7 +64,7 @@ describe('controllers/login renderErrorPage', function () {
       ],
     });
     expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
-      'Cannot find any case for tya [tya-number]'
+      'Cannot find any case for tya [tya-number], idam user id [idam-user-id]'
     );
   });
 
@@ -79,7 +80,7 @@ describe('controllers/login renderErrorPage', function () {
       ],
     });
     expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
-      'Found multiple appeals for tya [tya-number]'
+      'Found multiple appeals for tya [tya-number], idam user id [idam-user-id]'
     );
   });
 
@@ -93,7 +94,21 @@ describe('controllers/login renderErrorPage', function () {
       ],
     });
     expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
-      'Found a non cor appeal for tya [tya-number]'
+      'Found a non cor appeal for tya [tya-number], idam user id [idam-user-id]'
+    );
+  });
+
+  it('NOT_FOUND without a tya in the session logs the idam user id', function () {
+    i18next.language = 'en';
+    const sessionWithoutTya: Session = {
+      cookie: undefined,
+      language: 'en',
+      idamUserId: 'idam-user-id',
+    } as SessionData as Session;
+    req.session = sessionWithoutTya;
+    renderErrorPage(NOT_FOUND, body, idamService, req, res);
+    expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+      'Cannot find any case for tya [undefined], idam user id [idam-user-id]'
     );
   });
 

@@ -186,10 +186,11 @@ export function getIdamCallback(
         }
       }
 
-      const { email }: UserDetails = await idamService.getUserDetails(
+      const { email, uid }: UserDetails = await idamService.getUserDetails(
         req.session.accessToken
       );
       req.session.idamEmail = email;
+      req.session.idamUserId = uid;
 
       let statusCode: number = null;
       let body: Array<CaseDetails> = null;
@@ -287,7 +288,9 @@ export function renderErrorPage(
   const messages: Array<string> = [];
   switch (statusCode) {
     case NOT_FOUND: {
-      logger.info(`Cannot find any case for tya [${req.session?.tya}]`);
+      logger.info(
+        `Cannot find any case for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.emailNotFound.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.emailNotFound.messages;
@@ -301,7 +304,9 @@ export function renderErrorPage(
       return res.render('errors/error.njk', { header, messages });
     }
     case UNPROCESSABLE_ENTITY: {
-      logger.info(`Found multiple appeals for tya [${req.session?.tya}]`);
+      logger.info(
+        `Found multiple appeals for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.technicalError.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.technicalError.messages;
@@ -309,7 +314,9 @@ export function renderErrorPage(
       return res.render('errors/error.njk', { header, messages });
     }
     case CONFLICT: {
-      logger.info(`Found a non cor appeal for tya [${req.session?.tya}]`);
+      logger.info(
+        `Found a non cor appeal for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.cannotUseService.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.cannotUseService.messages;
