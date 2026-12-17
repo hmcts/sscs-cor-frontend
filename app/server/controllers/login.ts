@@ -25,7 +25,6 @@ import { resolveQuery } from '../utils/parseUtils';
 
 import i18next from 'i18next';
 import content from '../../common/locale/content.json';
-import { getMaskedEmail } from '../utils/fieldValidation';
 
 const logger: LoggerInstance = Logger.getLogger('login.js');
 const idamUrlString: string = config.get('idam.url');
@@ -187,10 +186,11 @@ export function getIdamCallback(
         }
       }
 
-      const { email }: UserDetails = await idamService.getUserDetails(
+      const { email, uid }: UserDetails = await idamService.getUserDetails(
         req.session.accessToken
       );
       req.session.idamEmail = email;
+      req.session.idamUserId = uid;
 
       let statusCode: number = null;
       let body: Array<CaseDetails> = null;
@@ -201,14 +201,7 @@ export function getIdamCallback(
       ));
 
       if (statusCode !== OK)
-        return renderErrorPage(
-          email,
-          statusCode,
-          body as any,
-          idamService,
-          req,
-          res
-        );
+        return renderErrorPage(statusCode, body as any, idamService, req, res);
 
       const cases: Array<CaseDetails> = req.query.caseId
         ? body.filter(
@@ -248,14 +241,10 @@ export function getIdamCallback(
         req.session.subscriptions = subscriptions;
 
         logger.info(
-          `Logging in ${getMaskedEmail(email)} for benefit type ${
-            appeal.benefitType
-          }, Case Id: ${caseId}`
+          `Logging in for benefit type ${appeal.benefitType}, Case Id: ${caseId}, idam user id [${uid}]`
         );
         AppInsights.trackTrace(
-          `[${
-            req.session.case?.case_id
-          }] - User logged in successfully as ${getMaskedEmail(email)}`
+          `[${req.session.case?.case_id}] - User logged in successfully, idam user id [${uid}]`
         );
 
         if (req.session.appeal.hearingType === 'cor') {
@@ -264,14 +253,10 @@ export function getIdamCallback(
         return res.redirect(Paths.status);
       }
       logger.info(
-        `Logging in ${getMaskedEmail(email)} for Cases count ${
-          cases.length
-        }, Case Id: ${caseId}`
+        `Logging in for Cases count ${cases.length}, Case Id: ${caseId}, idam user id [${uid}]`
       );
       AppInsights.trackTrace(
-        `[Cases count ${
-          cases.length
-        }] - User logged in successfully as ${getMaskedEmail(email)}`
+        `[Cases count ${cases.length}] - User logged in successfully, idam user id [${uid}]`
       );
 
       req.session.cases = cases;
@@ -293,7 +278,6 @@ export function getIdamCallback(
 }
 
 export function renderErrorPage(
-  email: string,
   statusCode: number,
   body: string,
   idamService: IdamService,
@@ -304,7 +288,9 @@ export function renderErrorPage(
   const messages: Array<string> = [];
   switch (statusCode) {
     case NOT_FOUND: {
-      logger.info(`Cannot find any case for ${getMaskedEmail(email)}`);
+      logger.info(
+        `Cannot find any case for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.emailNotFound.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.emailNotFound.messages;
@@ -318,7 +304,9 @@ export function renderErrorPage(
       return res.render('errors/error.njk', { header, messages });
     }
     case UNPROCESSABLE_ENTITY: {
-      logger.info(`Found multiple appeals for ${getMaskedEmail(email)}`);
+      logger.info(
+        `Found multiple appeals for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.technicalError.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.technicalError.messages;
@@ -326,7 +314,9 @@ export function renderErrorPage(
       return res.render('errors/error.njk', { header, messages });
     }
     case CONFLICT: {
-      logger.info(`Found a non cor appeal for ${getMaskedEmail(email)}`);
+      logger.info(
+        `Found a non cor appeal for tya [${req.session?.tya}], idam user id [${req.session?.idamUserId}]`
+      );
       header = content[i18next.language].login.failed.cannotUseService.header;
       const errorMessages: Array<string> =
         content[i18next.language].login.failed.cannotUseService.messages;

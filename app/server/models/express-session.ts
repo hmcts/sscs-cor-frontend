@@ -180,6 +180,7 @@ declare module 'express-session' {
     additional_evidence?: AdditionalEvidence;
     appeal?: Appeal;
     idamEmail?: string;
+    idamUserId?: string;
     tya?: string;
     hideHearing?: boolean;
     accessToken?: string;

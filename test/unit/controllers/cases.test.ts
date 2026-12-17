@@ -9,6 +9,8 @@ import oralCases from '../../mock/tribunals/data/oral/activeAndDormantCases.json
 import { SinonStub } from 'sinon';
 import { RequestPromise } from '../../../app/server/services/request-wrapper';
 import { StatusCodes } from 'http-status-codes';
+import { Logger } from '@hmcts/nodejs-logging';
+import i18next from 'i18next';
 
 describe('controllers/cases', function () {
   let req: any;
@@ -91,6 +93,48 @@ describe('controllers/cases', function () {
         undefined,
         req
       );
+    });
+
+    it('should render the error page and log the tya and idam user id when no case is found', async function () {
+      i18next.language = 'en';
+      const loggerInfoStub = sinon.stub(Logger.getLogger('login.js'), 'info');
+      caseService.getCasesForCitizen = sinon
+        .stub()
+        .resolves({ statusCode: StatusCodes.NOT_FOUND, body: 'not found' });
+      idamService = {
+        getRegisterUrl: sinon.stub().returns('http://localhost/register'),
+      };
+      req.session.tya = 'tya-number';
+      req.session.idamUserId = 'idam-user-id';
+      const getCasesMiddleware = cases.getCases(caseService, idamService);
+
+      await getCasesMiddleware(req, res);
+
+      expect(res.render).to.have.been.calledOnce.calledWith(
+        'errors/error.njk',
+        sinon.match.has(
+          'header',
+          'There is no benefit appeal associated with this email address'
+        )
+      );
+      expect(loggerInfoStub).to.have.been.calledOnceWithExactly(
+        'Cannot find any case for tya [tya-number], idam user id [idam-user-id]'
+      );
+      expect(req.session.cases).to.equal(undefined);
+    });
+
+    it('should throw the response body when the case lookup fails with an unhandled status', async function () {
+      caseService.getCasesForCitizen = sinon.stub().resolves({
+        statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
+        body: 'case lookup failed',
+      });
+      const getCasesMiddleware = cases.getCases(caseService, idamService);
+
+      await expect(getCasesMiddleware(req, res)).to.be.rejectedWith(
+        'case lookup failed'
+      );
+      expect(res.render).to.not.have.been.called;
+      expect(req.session.cases).to.equal(undefined);
     });
 
     it('should throw error if no sessions', async function () {
