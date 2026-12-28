@@ -8670,9 +8670,9 @@ __metadata:
   linkType: hard
 
 "ip-address@npm:^10.1.1":
-  version: 10.7.7
-  resolution: "ip-address@npm:10.7.7"
-  checksum: 10/4402540ad5ff12c8e5baa01fe41fc582b0036e0103c4553c852413c8a2675a1721406f1a1c136157311cd48f40a7d0c444e6b8595d025c8ce8e1c45f0eb480a0
+  version: 10.7.8
+  resolution: "ip-address@npm:10.7.8"
+  checksum: 10/4633b5224a9c9306b6876690a5671dd134f3245ed2266708895df869dc0a90207d72cf056d1c8bba263e5bff7c834a8733dda2fe44b870501197375305b8de56
   languageName: node
   linkType: hard
 
@@ -10606,9 +10606,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mochawesome-report-generator@npm:^6.2.0":
-  version: 6.2.0
-  resolution: "mochawesome-report-generator@npm:6.2.0"
+"mochawesome-report-generator@npm:^6.3.0":
+  version: 6.3.2
+  resolution: "mochawesome-report-generator@npm:6.3.2"
   dependencies:
     chalk: "npm:^4.1.2"
     dateformat: "npm:^4.5.1"
@@ -10620,17 +10620,16 @@ __metadata:
     prop-types: "npm:^15.7.2"
     tcomb: "npm:^3.2.17"
     tcomb-validation: "npm:^3.3.0"
-    validator: "npm:^13.6.0"
     yargs: "npm:^17.2.1"
   bin:
     marge: bin/cli.js
-  checksum: 10/94ed8a862ff610172ad8429ee0cda2137e1f90580866cd911e9d4c80f87e24fcdba60d07c3bd8b4d27b9a71a10df58fd1cad40e8de022ccd6a3732cb318c3d2a
+  checksum: 10/7c2c81d9512a1c005a62da020b6749af08c1e6930604db2bf3ed1c9b125cce77bb4037d7e280837f536be0b6083bfb86ebea0bf3448868ad2c8d427b261ab00b
   languageName: node
   linkType: hard
 
-"mochawesome@npm:^7.1.3":
-  version: 7.1.3
-  resolution: "mochawesome@npm:7.1.3"
+"mochawesome@npm:^7.1.4":
+  version: 7.1.4
+  resolution: "mochawesome@npm:7.1.4"
   dependencies:
     chalk: "npm:^4.1.2"
     diff: "npm:^5.0.0"
@@ -10639,12 +10638,12 @@ __metadata:
     lodash.isfunction: "npm:^3.0.9"
     lodash.isobject: "npm:^3.0.2"
     lodash.isstring: "npm:^4.0.1"
-    mochawesome-report-generator: "npm:^6.2.0"
+    mochawesome-report-generator: "npm:^6.3.0"
     strip-ansi: "npm:^6.0.1"
     uuid: "npm:^8.3.2"
   peerDependencies:
     mocha: ">=7"
-  checksum: 10/ff5298705e22ecc88ae5c70a86ecec9cda694c4b7f74c8676ae1cc53a81ceec849bce8182a10789f04ae8c17dbc3748b5d7554cfe3476d2fc9c9084e5a7e2aa1
+  checksum: 10/340a511cf92b8bec7b32de032d4d0e79fa650212930540f174b000625efb4cf2e23e1abc11c23c4f5165cefebb51b55f974d528b5152e0272209555029f4c65b
   languageName: node
   linkType: hard
 
@@ -13068,9 +13067,9 @@ __metadata:
   linkType: hard
 
 "serialize-javascript@npm:^7.1.3":
-  version: 7.1.5
-  resolution: "serialize-javascript@npm:7.1.5"
-  checksum: 10/c5e0cbecfa5ca1f39d73ff8ab756dfc038cbcc852bf78667564883003bffd16b1d034637a8ee3aed3e8d5aa56cae55ee0a52d95eb427adb8fea104c1f6638fd1
+  version: 7.1.6
+  resolution: "serialize-javascript@npm:7.1.6"
+  checksum: 10/9f85c9b8b39aba30d44557af11c17b52a0f2c2da7f4a06f8793d9fc484cb661e5929f9d221402a34f16bf85947a94b6f2d1a4b219d0450afffad1048777addff
   languageName: node
   linkType: hard
 
@@ -13553,7 +13552,7 @@ __metadata:
     mocha: "npm:^11.1.0"
     mocha-multi: "npm:^1.1.7"
     mocha-param: "npm:^2.0.1"
-    mochawesome: "npm:^7.1.3"
+    mochawesome: "npm:^7.1.4"
     mock-require: "npm:^3.0.3"
     moment: "npm:^2.31.0"
     multer: "npm:^2.5.0"
@@ -14033,9 +14032,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.1.9
-  resolution: "tar@npm:8.1.9"
-  checksum: 10/79a84535f1b7d84bcae0575194b04d24e46529fc002488c95b347e996929d1c23cca76995382c3f001652327ed48a9bb90bb0bf5527dfb382da89a9ff69185a7
+  version: 8.2.3
+  resolution: "tar@npm:8.2.3"
+  checksum: 10/fdb7f2f8ead180d83518e0f7d9c88750d3e393d192deab9dc942bc88adba802973ae5c39985c4292440eb1dad15ed25eea85dabe49541a6a653b1b65ad15a522
   languageName: node
   linkType: hard
 
@@ -14900,13 +14899,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"validator@npm:^13.6.0":
-  version: 13.11.0
-  resolution: "validator@npm:13.11.0"
-  checksum: 10/4bf094641eb71729c06a42d669840e7189597ba655a8264adabac9bf03f95cd6fde5fbc894b0a13ee861bd4a852f56d2afdc9391aeaeb3fc0f9633a974140e12
-  languageName: node
-  linkType: hard
-
 "vary@npm:^1, vary@npm:~1.1.2":
   version: 1.1.2
   resolution: "vary@npm:1.1.2"
@@ -15396,8 +15388,8 @@ __metadata:
   linkType: hard
 
 "ws@npm:^8.17.1":
-  version: 8.23.3
-  resolution: "ws@npm:8.23.3"
+  version: 8.23.4
+  resolution: "ws@npm:8.23.4"
   peerDependencies:
     bufferutil: ^4.0.1
     utf-8-validate: ">=5.0.2"
@@ -15406,7 +15398,7 @@ __metadata:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10/04230b2a6f93ea0e24fe6b3fc111eb595fa63e968a664c2f6d0eb11da85bdcca88c32ccbd990c2a3b6333fb87829ffbbea1e2b53f718126792761f90930119e5
+  checksum: 10/8c491cbd069c15942d404a97bc1682f00df530ae5641f5f39f54f96d59647018d9fd9d6392aa66bba8bca94a5e21fcfdd24374ebb0c0ee46fd9ded5bbdf1e0b9
   languageName: node
   linkType: hard
 
